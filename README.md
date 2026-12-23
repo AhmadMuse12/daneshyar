@@ -17,11 +17,11 @@
 ## ✨ امکانات
 
 - 🏠 **داشبورد**: XP، سطح، زنجیره مطالعه (Streak)، هدف روزانه، پیشرفت هر درس و چالش روزانه
-- 📚 **درس‌ها**: ریاضی، فیزیک، شیمی، زیست‌شناسی و زمین‌شناسی؛ نکته کلیدی، فرمول و مثال حل‌شده
-- 📝 **آزمون**: بانک سؤال چهارگزینه‌ای با توضیح؛ حالت تمرینی با بازخورد فوری و حالت آزمونی زمان‌دار با مرور اشتباه‌ها
-- 🃏 **فلش‌کارت لایتنر**: مرور فاصله‌دار با جعبه‌های ۱ تا ۵، کارت شخصی و خروجی/ورودی JSON
-- ∑ **برگه فرمول**: جست‌وجوپذیر، دسته‌بندی‌شده و قابل چاپ
-- 🧰 **ابزارهای علمی**: حل معادله درجه دو با گام‌های Δ، جدول تناوبی تعاملی، جرم مولی، تبدیل واحد و ثابت‌های فیزیک
+- 📚 **۴۰ درس**: ریاضی (۹)، فیزیک (۹)، شیمی (۸)، زیست‌شناسی (۷) و زمین‌شناسی (۷)؛ نکته کلیدی، فرمول و مثال حل‌شده
+- 📝 **آزمون**: بانک **۲۵۰ سؤال** چهارگزینه‌ای (۵۰ سؤال برای هر درس) با پاسخ تشریحی؛ حالت تمرینی با بازخورد فوری و حالت آزمونی زمان‌دار با مرور اشتباه‌ها
+- 🃏 **فلش‌کارت لایتنر**: **۱۶۰ کارت** آماده، مرور فاصله‌دار با جعبه‌های ۱ تا ۵، کارت شخصی و خروجی/ورودی JSON
+- ∑ **برگه فرمول**: **۷۰ فرمول** جست‌وجوپذیر، دسته‌بندی‌شده و قابل چاپ
+- 🧰 **ابزارهای علمی**: حل معادله درجه دو با گام‌های Δ، جدول تناوبی کامل **۱۱۸ عنصری** با نام فارسی، جرم مولی همهٔ عناصر، تبدیل واحد و **۲۰ ثابت** فیزیک
 - 🍅 **تمرکز و برنامه**: تایمر پومودورو و برنامه مطالعه با تاریخ جلالی
 - 🔎 **جست‌وجوی سراسری** در درس‌ها، فرمول‌ها و سؤال‌ها
 - 🏅 **بازی‌وارسازی**: XP، سطح، نشان و زنجیره مطالعه
@@ -82,11 +82,12 @@ MIT — آزاد برای استفاده، تغییر و انتشار؛ حتی �
 ## English summary
 
 **DaneshYar** is a free, offline-first Persian learning platform for Iranian
-students (school + university entrance exam / Konkur). It ships structured
-lessons in math, physics, chemistry, biology and geology, a multiple-choice
-question bank with explanations (practice + timed exam modes), Leitner
-flashcards, a searchable printable formula sheet, an interactive periodic
-table, science tools (quadratic solver, molar mass, unit converter, physics
+students (school + university entrance exam / Konkur). It ships 40 structured
+lessons in math, physics, chemistry, biology and geology, a 250-question
+multiple-choice bank with explanations (practice + timed exam modes), 160
+Leitner flashcards, a searchable printable sheet of 70 formulas, the complete
+interactive 118-element periodic table with Persian names, science tools
+(quadratic solver, molar mass for all elements, unit converter, 20 physics
 constants), a Pomodoro timer with a Jalali study planner, gamification
 (XP, levels, badges, streaks) and full progress export/import — all in pure
 HTML/CSS/JS with no build step, no sign-up and no server. Installable as a PWA

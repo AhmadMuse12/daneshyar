@@ -576,8 +576,15 @@ function viewTools(tab = "quadratic") {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "element";
-      button.style.gridColumn = element.group;
-      button.style.gridRow = element.period;
+      // لانتانیدها و اکتینیدها (به‌جز La و Ac) در دو ردیف جدا زیر جدول اصلی می‌نشینند
+      if (element.group === null) {
+        const fStart = element.period === 6 ? 58 : 90;
+        button.style.gridColumn = 3 + (element.n - fStart);
+        button.style.gridRow = element.period + 3;
+      } else {
+        button.style.gridColumn = element.group;
+        button.style.gridRow = element.period;
+      }
       button.style.borderTop = `4px solid ${colors[categories.indexOf(element.category) % colors.length]}`;
       button.innerHTML = `<small>${fa(element.n)}</small><strong>${esc(element.symbol)}</strong>`;
       button.setAttribute("aria-label", `${element.name} ${element.symbol}`);
@@ -589,7 +596,7 @@ function viewTools(tab = "quadratic") {
         document.getElementById("elementDetail").innerHTML = `
           <div class="explain"><strong>${esc(element.symbol)} — ${esc(element.name)}</strong><br>
           عدد اتمی: ${fa(element.n)} · جرم اتمی: ${fa(element.mass)} u · دسته: ${esc(element.category)} ·
-          گروه ${fa(element.group)} · دوره ${fa(element.period)}</div>`;
+          ${element.group === null ? "بلوک f" : `گروه ${fa(element.group)}`} · دوره ${fa(element.period)}</div>`;
       });
       grid.appendChild(button);
     });

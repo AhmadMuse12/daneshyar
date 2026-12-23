@@ -11,19 +11,23 @@ import {
 
 test("content counts meet the flagship bar", () => {
   assert.equal(SUBJECTS.length, 5);
-  assert.ok(LESSONS.length >= 20, `lessons: ${LESSONS.length}`);
-  assert.ok(QUESTIONS.length >= 120, `questions: ${QUESTIONS.length}`);
-  assert.ok(FLASHCARDS.length >= 80, `flashcards: ${FLASHCARDS.length}`);
-  assert.ok(FORMULAS.length >= 40, `formulas: ${FORMULAS.length}`);
-  assert.ok(ELEMENTS.length >= 54, `elements: ${ELEMENTS.length}`);
-  assert.ok(CONSTANTS.length >= 10);
+  assert.equal(LESSONS.length, 40, `lessons: ${LESSONS.length}`);
+  assert.equal(QUESTIONS.length, 250, `questions: ${QUESTIONS.length}`);
+  assert.equal(FLASHCARDS.length, 160, `flashcards: ${FLASHCARDS.length}`);
+  assert.equal(FORMULAS.length, 70, `formulas: ${FORMULAS.length}`);
+  assert.equal(ELEMENTS.length, 118, `elements: ${ELEMENTS.length}`);
+  assert.equal(CONSTANTS.length, 20);
   assert.ok(BADGES.length >= 8);
+  const expectedLessons = { math: 9, physics: 9, chemistry: 8, biology: 7, geology: 7 };
   for (const subject of SUBJECTS) {
-    assert.ok(LESSONS.filter((l) => l.subject === subject.id).length >= 4, subject.id);
-    assert.ok(QUESTIONS.filter((q) => q.subject === subject.id).length >= 24, subject.id);
-    assert.ok(FLASHCARDS.filter((c) => c.subject === subject.id).length >= 16, subject.id);
-    assert.ok(FORMULAS.filter((f) => f.subject === subject.id).length >= 8, subject.id);
+    assert.equal(LESSONS.filter((l) => l.subject === subject.id).length, expectedLessons[subject.id], subject.id);
+    assert.equal(QUESTIONS.filter((q) => q.subject === subject.id).length, 50, subject.id);
+    assert.equal(FLASHCARDS.filter((c) => c.subject === subject.id).length, 32, subject.id);
+    assert.equal(FORMULAS.filter((f) => f.subject === subject.id).length, 14, subject.id);
   }
+  // توزیع شاخص پاسخ درست تقریباً متوازن است
+  const dist = [0, 1, 2, 3].map((i) => QUESTIONS.filter((q) => q.answer === i).length);
+  assert.ok(Math.max(...dist) - Math.min(...dist) <= 2, `answer distribution: ${dist}`);
 });
 
 test("ids are unique and references are valid", () => {
@@ -32,6 +36,8 @@ test("ids are unique and references are valid", () => {
     const ids = collection.map((item) => item.id);
     assert.equal(new Set(ids).size, ids.length, "duplicate id");
   }
+  const allIds = [...LESSONS, ...QUESTIONS, ...FLASHCARDS, ...FORMULAS].map((item) => item.id);
+  assert.equal(new Set(allIds).size, allIds.length, "duplicate id across collections");
   for (const item of [...LESSONS, ...QUESTIONS, ...FLASHCARDS, ...FORMULAS]) {
     assert.ok(subjectIds.has(item.subject), `unknown subject ${item.subject}`);
   }
@@ -61,15 +67,27 @@ test("lessons and flashcards have real content", () => {
 });
 
 test("periodic table data is sequential and sane", () => {
+  assert.equal(ELEMENTS.length, 118);
+  const symbols = new Set();
   ELEMENTS.forEach((element, index) => {
     assert.equal(element.n, index + 1);
     assert.ok(element.symbol && element.name && element.mass > 0);
-    assert.ok(element.group >= 1 && element.group <= 18);
+    assert.ok(!symbols.has(element.symbol), `duplicate symbol ${element.symbol}`);
+    symbols.add(element.symbol);
+    // عناصر بلوک f (به‌جز La و Ac) گروه ندارند
+    if (element.group === null) {
+      assert.ok(["لانتانید", "اکتینید"].includes(element.category), element.symbol);
+    } else {
+      assert.ok(element.group >= 1 && element.group <= 18, element.symbol);
+    }
     assert.ok(element.period >= 1 && element.period <= 7);
   });
   assert.equal(ELEMENTS[0].symbol, "H");
   assert.equal(ELEMENTS[7].symbol, "O");
   assert.equal(ELEMENTS[25].symbol, "Fe");
+  assert.equal(ELEMENTS[78].symbol, "Au");
+  assert.equal(ELEMENTS[91].symbol, "U");
+  assert.equal(ELEMENTS[117].symbol, "Og");
 });
 
 test("quadratic solver", () => {
@@ -85,6 +103,10 @@ test("molar mass", () => {
   assert.ok(Math.abs(molarMass("H2SO4").total - 98.072) < 0.01);
   assert.ok(Math.abs(molarMass("Ca(OH)2").total - 74.092) < 0.01);
   assert.equal(molarMass("H2O").pretty, "H₂O");
+  // عناصر سنگین جدول کامل هم کار می‌کنند
+  assert.ok(Math.abs(molarMass("Au").total - 196.97) < 0.01);
+  assert.ok(Math.abs(molarMass("UO2").total - 270.03) < 0.01);
+  assert.ok(Math.abs(molarMass("C6H12O6").total - 180.156) < 0.01);
   assert.throws(() => molarMass("Xx2"));
 });
 

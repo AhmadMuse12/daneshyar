@@ -1,4 +1,4 @@
-const CACHE = "daneshyar-v1";
+const CACHE = "daneshyar-v2";
 const ASSETS = [
   ".",
   "index.html",
