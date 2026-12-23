@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دانش‌یار | DaneshYar — آموزش رایگان علوم</title>
+  <meta name="description" content="دانش‌یار؛ سکوی آموزش رایگان و آفلاین علوم برای دانش‌آموزان ایرانی: درس، آزمون کنکور، فلش‌کارت لایتنر، برگه فرمول، جدول تناوبی و ابزارهای علمی. بدون ثبت‌نام، بدون اینترنت.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:title" content="دانش‌یار | آموزش رایگان علوم برای همه">
+  <meta property="og:description" content="درس، آزمون، فلش‌کارت و ابزار علمی فارسی؛ رایگان، آفلاین و بدون ثبت‌نام.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">🎓</span>
+      <span class="brand-text"><strong>دانش‌یار</strong><small>DaneshYar</small></span>
+    </a>
+    <div class="topbar-actions">
+      <button id="installBtn" class="btn btn-ghost hidden" type="button">📲 نصب اپ</button>
+      <button id="themeBtn" class="btn btn-ghost" type="button" aria-label="تغییر تم روشن و تیره">🌙</button>
+      <div class="xp-pill" id="xpPill" title="امتیاز تجربه و سطح">⭐ ۰</div>
+    </div>
+  </header>
+
+  <nav class="mainnav" aria-label="ناوبری اصلی">
+    <a href="#/" data-route="dashboard">🏠 خانه</a>
+    <a href="#/lessons" data-route="lessons">📚 درس‌ها</a>
+    <a href="#/quiz" data-route="quiz">📝 آزمون</a>
+    <a href="#/cards" data-route="cards">🃏 فلش‌کارت</a>
+    <a href="#/formulas" data-route="formulas">∑ فرمول‌ها</a>
+    <a href="#/tools" data-route="tools">🧰 ابزارها</a>
+    <a href="#/planner" data-route="planner">🍅 تمرکز و برنامه</a>
+    <a href="#/search" data-route="search">🔎 جست‌وجو</a>
+    <a href="#/settings" data-route="settings">⚙️ تنظیمات</a>
+  </nav>
+
+  <main id="view" class="view" tabindex="-1" aria-live="polite">
+    <div class="card loading-card">در حال بارگذاری دانش‌یار…</div>
+  </main>
+
+  <footer class="footer">
+    <p>🎓 <strong>دانش‌یار</strong> — آموزش رایگان علوم برای همه؛ بدون ثبت‌نام، بدون اینترنت، برای همیشه رایگان.</p>
+    <p class="muted">ساخته‌شده با ❤️ برای دانش‌آموزان ایران · متن‌باز با مجوز MIT</p>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
